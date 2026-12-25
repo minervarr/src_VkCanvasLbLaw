@@ -1,3 +1,6 @@
 [submodule "platform/android"]
 	path = platform/android
 	url = https://github.com/minervarr/src-android-vulkan-canvas-engine.git
+[submodule "platform/linux"]
+	path = platform/linux
+	url = https://github.com/minervarr/src-linux-vulkan-canvas-engine.git
