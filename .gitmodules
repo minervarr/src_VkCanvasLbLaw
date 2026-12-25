@@ -4,3 +4,6 @@
 [submodule "platform/linux"]
 	path = platform/linux
 	url = https://github.com/minervarr/src-linux-vulkan-canvas-engine.git
+[submodule "platform/windows"]
+	path = platform/windows
+	url = https://github.com/minervarr/src-windows-vulkan-canvas-engine.git
