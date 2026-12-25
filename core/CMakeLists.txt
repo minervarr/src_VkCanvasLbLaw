@@ -286,4 +286,4 @@ endfunction()
 cmake_language(DEFER DIRECTORY ${CMAKE_SOURCE_DIR} CALL _vce_warn_core_umbrella ${CMAKE_SOURCE_DIR})
 
 # The tests, probes, benchmarks and tools are in the sibling repository
-# test_VkCanvasLbLaw (it builds this tree and registers every ctest test).
+# test-vulkan-canvas-engine (it builds this tree and registers every ctest test).

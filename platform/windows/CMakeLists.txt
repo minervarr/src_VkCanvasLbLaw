@@ -53,10 +53,10 @@ target_link_libraries(vk_canvas
 
 # Pure-logic unit tests: plain assert()-based exes, no window/GPU needed — build
 # here, then run each .exe from the build folder. They live in the sibling
-# repository test_VkCanvasLbLaw (tests/core); they are built only when it is found
+# repository test-vulkan-canvas-engine (tests/core); they are built only when it is found
 # (override with -DVCE_TEST_DIR=<checkout>). They link vk_canvas_engine only for
 # its include dirs + the tested objects.
-set(VCE_TEST_DIR ${REPO_ROOT}/../test_VkCanvasLbLaw CACHE PATH "test_VkCanvasLbLaw checkout (optional)")
+set(VCE_TEST_DIR ${REPO_ROOT}/../test-vulkan-canvas-engine CACHE PATH "test-vulkan-canvas-engine checkout (optional)")
 foreach(test_name layout_test animated_float_test frame_input_test output_target_test)
     if(EXISTS ${VCE_TEST_DIR}/tests/core/${test_name}.cc)
         add_executable(${test_name} ${VCE_TEST_DIR}/tests/core/${test_name}.cc)

@@ -64,4 +64,4 @@ target_link_libraries(vk_canvas_ui PUBLIC
     vk_canvas_base
 )
 
-# The widget tests live in the sibling repository test_VkCanvasLbLaw (tests/ui).
+# The widget tests live in the sibling repository test-vulkan-canvas-engine (tests/ui).

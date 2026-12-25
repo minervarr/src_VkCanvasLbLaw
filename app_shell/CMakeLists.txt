@@ -174,4 +174,4 @@ if(TARGET app_shell_wayland AND TARGET vk_canvas_wayland AND TARGET vk_canvas_en
     endif()
 endif()
 
-# The four CPU-only tests live in the sibling repository test_VkCanvasLbLaw (tests/app_shell).
+# The four CPU-only tests live in the sibling repository test-vulkan-canvas-engine (tests/app_shell).
