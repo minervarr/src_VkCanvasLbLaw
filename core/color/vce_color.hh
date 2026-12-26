@@ -50,9 +50,18 @@ Color authoredToOutput(Color authoredSrgb, OutputEncode enc);
 
 // 8-bit helpers. fromRgba8 takes 0xRRGGBBAA; toBgr8 packs 0x00BBGGRR, the
 // layout of Win32 COLORREF (alpha dropped), which app_shell's ColorRef uses.
+// k / 255.0f for k = 0..255, built once at compile time with the very same division, so a lookup returns
+// exactly the bits the division would (a division costs several times a load). Used by fromRgba8/fromBgr8.
+namespace detail {
+struct Div255Table {
+  float v[256];
+  constexpr Div255Table() : v() { for (int i = 0; i < 256; ++i) v[i] = static_cast<float>(i) / 255.0f; }
+};
+inline constexpr Div255Table kDiv255{};
+}  // namespace detail
 constexpr Color fromRgba8(uint32_t rrggbbaa) {
-  return {((rrggbbaa >> 24) & 0xFFu) / 255.0f, ((rrggbbaa >> 16) & 0xFFu) / 255.0f,
-          ((rrggbbaa >> 8) & 0xFFu) / 255.0f, (rrggbbaa & 0xFFu) / 255.0f};
+  return {detail::kDiv255.v[(rrggbbaa >> 24) & 0xFFu], detail::kDiv255.v[(rrggbbaa >> 16) & 0xFFu],
+          detail::kDiv255.v[(rrggbbaa >> 8) & 0xFFu], detail::kDiv255.v[rrggbbaa & 0xFFu]};
 }
 // Quantise one channel to 8 bits (clamped, round-to-nearest).
 constexpr uint32_t quantize8(float v) {
@@ -65,7 +74,8 @@ constexpr uint32_t toBgr8(Color c) {
   return quantize8(c.r) | (quantize8(c.g) << 8) | (quantize8(c.b) << 16);
 }
 constexpr Color fromBgr8(uint32_t v) {
-  return {(v & 0xFFu) / 255.0f, ((v >> 8) & 0xFFu) / 255.0f, ((v >> 16) & 0xFFu) / 255.0f, 1.0f};
+  return {detail::kDiv255.v[v & 0xFFu], detail::kDiv255.v[(v >> 8) & 0xFFu], detail::kDiv255.v[(v >> 16) & 0xFFu],
+          1.0f};
 }
 
 // ── The palette ─────────────────────────────────────────────────────────────
