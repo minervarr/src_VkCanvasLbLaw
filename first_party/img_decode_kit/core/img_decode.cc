@@ -178,13 +178,25 @@ void resampleRGBA(const uint8_t* src, int srcW, int srcH,
             for (int x = 0; x < dstW; x++) {
                 const Taps& t = tapsX[x];
                 float acc[4] = {0, 0, 0, 0};
-                for (int i = 0; i < t.n; i++) {
-                    int sx = t.first + i;
-                    sx = sx < 0 ? 0 : (sx >= srcW ? srcW - 1 : sx);   // clamp to edge
-                    const float    w = wX[t.index + i];
-                    const uint8_t* p = srow + (size_t)sx * 4;
-                    acc[0] += w * p[0]; acc[1] += w * p[1];
-                    acc[2] += w * p[2]; acc[3] += w * p[3];
+                if (t.first >= 0 && t.first + t.n <= srcW) {
+                    // Interior pixel: every tap is inside the row, so the edge clamp is a no-op. Same taps, same
+                    // order, same float operations: the result is bit for bit the clamped loop's.
+                    const float*   wp = wX.data() + t.index;
+                    const uint8_t* p  = srow + (size_t)t.first * 4;
+                    for (int i = 0; i < t.n; i++, p += 4) {
+                        const float w = wp[i];
+                        acc[0] += w * p[0]; acc[1] += w * p[1];
+                        acc[2] += w * p[2]; acc[3] += w * p[3];
+                    }
+                } else {
+                    for (int i = 0; i < t.n; i++) {
+                        int sx = t.first + i;
+                        sx = sx < 0 ? 0 : (sx >= srcW ? srcW - 1 : sx);   // clamp to edge
+                        const float    w = wX[t.index + i];
+                        const uint8_t* p = srow + (size_t)sx * 4;
+                        acc[0] += w * p[0]; acc[1] += w * p[1];
+                        acc[2] += w * p[2]; acc[3] += w * p[3];
+                    }
                 }
                 float* o = trow + (size_t)x * 4;
                 o[0] = acc[0]; o[1] = acc[1]; o[2] = acc[2]; o[3] = acc[3];
