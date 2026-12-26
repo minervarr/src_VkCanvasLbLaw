@@ -1,15 +1,15 @@
-# vulkan_canvas_engine (src-vulkan-canvas-engine) — the canvas/UI engine library, its shaders and
+# vulkan_canvas_engine (src_VkCanvasLbLaw) — the canvas/UI engine library, its shaders and
 # app_shell. Tests, probes, benchmarks and tools live in the sibling repository
-# test-vulkan-canvas-engine, the documentation in doc-vulkan-canvas-engine:
+# test_VkCanvasLbLaw, the documentation in doc_VkCanvasLbLaw:
 #
-#   cmake -S ../test-vulkan-canvas-engine -B build && cmake --build build && ctest --test-dir build
+#   cmake -S ../test_VkCanvasLbLaw -B build && cmake --build build && ctest --test-dir build
 #
 # Apps may keep doing what they did before: add_subdirectory(<this>/core) (and one platform
 # backend / app_shell) and link the targets by name (vk_canvas_engine, vk_canvas_text, vk_canvas_ui,
 # vk_canvas_capture, app_shell ...). This top-level file only builds the libraries and compiles
-# the Slang shaders when it is the top-level project (cmake -S src-vulkan-canvas-engine).
+# the Slang shaders when it is the top-level project (cmake -S src_VkCanvasLbLaw).
 #
-# Text needs the sibling src-vulkan-font-engine (variable FONT_ENGINE_DIR, default ../src-vulkan-font-engine;
+# Text needs the sibling src_VulkanFontEngine (variable FONT_ENGINE_DIR, default ../src_VulkanFontEngine;
 # pass -DVCE_WITH_TEXT=OFF for shapes only).
 cmake_minimum_required(VERSION 3.22)
 project(vk_canvas LANGUAGES C CXX)

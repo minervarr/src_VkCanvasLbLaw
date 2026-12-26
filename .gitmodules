@@ -1,9 +1,9 @@
 [submodule "platform/android"]
 	path = platform/android
-	url = https://github.com/minervarr/src-android-vulkan-canvas-engine.git
+	url = https://github.com/minervarr/src_android_VkCanvasLbLaw.git
 [submodule "platform/linux"]
 	path = platform/linux
-	url = https://github.com/minervarr/src-linux-vulkan-canvas-engine.git
+	url = https://github.com/minervarr/src_linux_VkCanvasLbLaw.git
 [submodule "platform/windows"]
 	path = platform/windows
-	url = https://github.com/minervarr/src-windows-vulkan-canvas-engine.git
+	url = https://github.com/minervarr/src_windows_VkCanvasLbLaw.git
